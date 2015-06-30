@@ -1,21 +1,14 @@
-# Stylus Best Practices
+## Stylus Best Practices
 
-## Introduction
+### Introduction
 
 This is a curated set of conventions and best practices for
 [Stylus](http://learnboost.github.io/stylus/), an expressive, dynamic, robust
-and advanced CSS preprocessor. Frustrated with there not being a set of
-conventions set in place (that could be easily found), I set forth to find out
-on my own.
+and advanced CSS preprocessor.
 
-The majority of my findings come from working on [Axis](http://roots.cx/axis/),
-a terse, modular and powerful CSS framework by the awesome
-[Jeff Escalante](https://github.com/jenius) of
-[Carrot Creative](http://carrot.is). Some findings come from examining any
-repeating patterns in existing libraries
-(like [Nib](http://visionmedia.github.io/nib/)).
+This is under improvement. Stay tuned.
 
-## Why?
+### Why?
 
 Stylus is nice and welcoming. It's syntax is warm and forgiving. This friendly
 neighbourhood preprocessor does not differentiate between pure-CSS or
@@ -43,7 +36,7 @@ one example of Stylus' quirks.
 This is why conventions and best practices need to be put in place _(and I'm
 rather surprised it's taken this long!)_.
 
-## Letter Casing
+### Letter Casing
 
 If you're wondering how to structure tidbits of your Stylus code, and one of the
 questions you have is "Camel Case, Underscores or Hyphenated?", then you need to
@@ -58,7 +51,7 @@ Which of the following do you see more often in CSS?
 If you chose 'C', then there's your answer. Try keep things hyphenated.
 It _just makes sense_.
 
-## Which syntax?
+### Which syntax?
 
 Stylus supports near to anything you throw at it. You have the freedom of choice
 here.
@@ -85,7 +78,7 @@ but it is _not_ quick to scan or read.
     .selector
       border-radius 15px // hard to read.
 
-## Variable Naming
+### Variable Naming
 
 This convention splits off into two categories, and there are approximately the
 same amount of users for both conventions.
@@ -95,61 +88,7 @@ you simply define a variable like so:
 
     my-variable = 'hey look, a variable!'
 
-Some developers like this, others don't. Some like to declare them with a dollar
-sign:
-
-    $my-variable = "I've got bling"
-
-I've seen a few developers argue that adding in that extra dollar sign adds
-"way too much bloat". Well, in Stylus - there are actually _benefits_ to using
-the dollar sign.
-
-The first benefit; your variables are now easier to spot. You know what to look
-for in order to quickly find them in your code.
-
-The second benefit, and most important - is that you will never run into
-Transparent Mixin Keyword Argument Conflicts (patent pending).
-
-If you're wondering what I mean by that gargantuan term, let me demonstrate.
-Suppose you wanted to port
-[Compass' Vertical Rhythm module](http://compass-style.org/reference/compass/typography/vertical_rhythm/)
-to Stylus, and you reached the point of bringing in the shorthand **rhythm()**
-mixin. This is what you'd end up with:
-
-    rhythm(leader = 0, padding-leader = 0, padding-trailer = 0, trailer = 0, font-size = base-font-size)
-      leader: leader, font-size
-      padding-leader: padding-leader, font-size
-      padding-trailer: padding-trailer, font-size
-      trailer: trailer, font-size
-
-This is invalid Stylus. It does not throw an error, though. It fails silently.
-Everything compiles except this mixin. If there were any best way to confuse a
-compiler, this would be the way to do it. What's happening here is that the
-rhythm mixin has it's own local variable scope, and within that scope, leader,
-trailer and friends are not mixins. They are keyword arguments.
-
-By prepending the dollar sign, your mixins stay safe - **$leader** is not the
-same as **leader**.
-
-    rhythm($leader = 0, $padding-leader = 0, $padding-trailer = 0, $trailer = 0, $font-size = $base-font-size)
-      leader: $leader, $font-size
-      padding-leader: $padding-leader, $font-size
-      padding-trailer: $padding-trailer, $font-size
-      trailer: $trailer, $font-size
-
-The code may be relatively long, but it's readable, and that is a good thing.
-
-For those developers who want to do away with the dollar sign, though - an
-accepted convention is to sacrifice a little readability by aliasing the keyword
-arguments to a short acronym:
-
-    rhythm(l = 0, pl= 0, pt = 0, t = 0, font-size = base-font-size)
-      leader: l, font-size
-      padding-leader: pl, font-size
-      padding-trailer: pt, font-size
-      trailer: t, font-size
-
-## Mixin Naming
+### Mixin Naming
 
 Naming mixins in Stylus is fairly straightforward, but eventually you might run
 into a problem that Jeff and I encountered in Axis. There's no snappy name for
@@ -178,7 +117,7 @@ passed **ul** as a parameter. That's some pretty weird behaviour. So, quick tip:
 
 **_Never name your mixins after HTML elements!_**
 
-## Mixin Introspection
+### Mixin Introspection
 
 Stylus has two different levels of introspection, meaning that mixins and
 functions can be called at either the _root_ or _block_ level, and are capable
@@ -203,7 +142,7 @@ called transparently, as if they were a CSS property:
 Folowing this particular convention will not only make your code more readable
 and maintainable, but it will also prevent a few rare compilation errors.
 
-## Function Naming
+### Function Naming
 
 We've discussed most of the apparent conventions in Stylus - but what about
 functions? They're still kinda hard to differentiate from mixins...
@@ -218,7 +157,7 @@ it's easy to tell mixins and functions apart!
     body
       font-size: -random-number()
 
-## Conditional Assignment
+### Conditional Assignment
 
 Stylus supports two forms of conditional assignment. One of them is the
 recommended way to establish a global settings file.
@@ -226,13 +165,13 @@ recommended way to establish a global settings file.
 I'll let you guess which one looks better in a conditional statement and which
 one looks more... settings-appropriate.
 
-    $my-variable1 ?= red
-    $my-variable2 := blue
+    my-variable1 ?= red
+    my-variable2 := blue
 
 If you guessed that the second one is better for settings files, then you were
 right.
 
-## Placeholder Selectors
+### Placeholder Selectors
 
 Stylus didn't always use to have placeholder selectors, and there were some
 conventions regarding this. But now, it _does_ have placeholder selectors. They
@@ -243,7 +182,7 @@ are prepended with a dollar sign.
     .red-thing
       @extends $placeholder
 
-## Optional Child Selector
+### Optional Child Selector
 
 Sometimes, when you're working with dynamic content - you might have a selector,
 inside a selector, inside another selector. Let's assume they have a class of
@@ -260,4 +199,4 @@ aware of that:
 
 Now, even if **.b** is not present, **.c** will still get styled appropriately.
 
-Source : https://gist.github.com/declandewet/7220997
+Based on https://gist.github.com/declandewet/7220997
