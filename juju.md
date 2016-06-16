@@ -1,6 +1,6 @@
 ssh-keygen -t rsa -b 4096 -C "yash@ugocloud.com"
 
-9811984703
+juju
 ================================================
 
 juju deploy cs:xenial/ntp-0
